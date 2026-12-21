@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Divya Seva design tokens. Documented in docs/DESIGN.md.
+   The print materials read the same values from design/tokens.mjs;
+   src/lib/tokens.test.ts fails if the two drift apart. */
+@theme {
+  /* Surfaces */
+  --color-paper: #faf7f2;
+  --color-card: #ffffff;
+  /* Text */
+  --color-ink: #2b2118;
+  --color-muted: #6f6257;
+  /* Lines: decorative dividers vs. form-field boundaries (3:1 minimum) */
+  --color-line: #e7dfd3;
+  --color-line-strong: #958372;
+  /* Brand */
+  --color-accent: #8a3b12;
+  --color-accent-strong: #71300e;
+  --color-accent-soft: #f4e6d8;
+  --color-geru: #8c3d20;
+  --color-lime: #f4ece0;
+  /* Feedback */
+  --color-ok: #2f6b3a;
+  --color-danger: #a3261b;
+  --color-danger-soft: #fbe9e5;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: "Noto Serif Devanagari", Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
+
+/* Buttons: one base, two variants, three sizes */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-medium transition-colors
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+    disabled:cursor-not-allowed disabled:opacity-60;
+}
+.btn-primary { @apply bg-accent text-white hover:bg-accent-strong; }
+.btn-ghost { @apply border border-line-strong bg-card text-ink hover:bg-accent-soft; }
+.btn-sm { @apply rounded-md px-2.5 py-1 text-xs; }
+.btn-md { @apply px-3 py-1.5 text-sm; }
+.btn-lg { @apply px-6 py-3 text-lg; }
+
+/* Form fields */
+.input {
+  @apply w-full rounded-lg border border-line-strong bg-white px-3 py-2 text-ink outline-none
+    focus:border-accent focus:ring-2 focus:ring-accent/20;
+}
+.label { @apply mb-1 block text-sm font-medium text-muted; }
+.alert-error { @apply rounded-md bg-danger-soft px-3 py-2 text-sm text-danger; }
+
+/* Surfaces and status */
+.card { @apply rounded-xl border border-line bg-card; }
+.pill { @apply inline-block rounded-md bg-accent-soft px-2 py-0.5 text-xs text-ink; }
+.pill-danger { @apply bg-danger-soft text-danger; }

@@ -1,0 +1,13 @@
+# Mandana Smriti: an algorithmic philosophy
+
+**Movement:** Mandana Smriti (memory drawn in lime)
+
+A memorial is a circle that keeps closing. Mandana Smriti treats remembrance as a radial process: a single bindu at the centre gives rise to concentric rings, and each ring is a law, not a picture. The symmetry order, the spacing of the rings and the motif each ring obeys all come from one seed. That seed is derived from the name of the person being remembered, so no two families ever receive the same mandala, and the same family always receives the same one. The work is not composed; it is computed, and it must look like the outcome of a meticulously crafted algorithm, refined through countless iterations until every proportion felt inevitable.
+
+The structure is strict. Rings are spaced by a ratio that drifts gently around the golden mean, so the eye moves outward without ever finding a mechanical step. Each ring chooses one motif grammar: lobed petals drawn as cubic curves, chains of scallops, lattices that zig-zag between two radii, paired leaves, or rosaries of dots. These grammars are repeated under k-fold rotational symmetry, with k drawn from a small set of orders found in floor art. Order is the frame. The beauty lies in how few rules produce such variety, the mark of painstaking calibration by someone who knows where restraint ends and monotony begins.
+
+Inside that order, the hand returns. Every vertex is displaced by a seeded, low-frequency value noise sampled along the ring's own angle, so a line breathes the way lime does when it falls from fingers onto clay. The displacement is small, bounded and continuous: enough to feel drawn, never enough to feel careless. Stroke weight thins as rings move outward, the way a hand lightens toward the edge of a courtyard. This "breath" is the single most carefully tuned parameter, the product of deep computational expertise, because too much reads as error and too little reads as print.
+
+Colour is withheld on purpose. Lines are a single tone, lime-white on terracotta or maroon on paper, with opacity carrying the hierarchy. Grief does not need a palette; it needs clarity. Density is the only other dial: it decides how many motif units a ring carries and how close the dots lie, and the master-level implementation keeps every setting inside a band where the mandala stays calm.
+
+The outermost boundary is always a ring of dots, and the centre is always a small lotus around a bindu. Between those two fixed points, everything is emergent. Run the algorithm with a new name and a new mandala appears, unrepeatable and reproducible at once: a quiet, deterministic offering, built with the care of an algorithm someone spent years perfecting.

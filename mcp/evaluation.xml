@@ -1,0 +1,46 @@
+<!-- Evaluation for divya-seva-mcp-server. Answers come from the deterministic calendar tools
+     (divya_panchang, divya_ritual_dates), so they do not change as the database changes.
+     Each answer was verified against the implementation; festival dates were cross-checked
+     against published North Indian panchangs. -->
+<evaluation>
+  <qa_pair>
+    <question>A family in Chittorgarh lost their grandmother on 30 January 2025. They want to hold her first barsi (yearly death anniversary by tithi). On which date (YYYY-MM-DD) should it be held?</question>
+    <answer>2026-01-19</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Someone died on Diwali day, 1 November 2024. Their family wants to do shraddh in the first Pitru Paksha after the first anniversary. Which date (YYYY-MM-DD) is that?</question>
+    <answer>2026-10-10</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Holi 2025 fell on 14 March. Which tithi was it at Chittorgarh sunrise that day? Answer with the tithi name in English.</question>
+    <answer>Purnima</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the Hindu month (Purnimanta, as used in Rajasthan) at Chittorgarh sunrise on 1 June 2026? Include "Adhik" if it is an extra month.</question>
+    <answer>Adhik Jyeshtha</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>A death occurred on 15 June 2025. How many days after the death does the family's first barsi fall? Answer with a number.</question>
+    <answer>384</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>For a death on 3 March 2026, what is the death tithi in Hindi (tithi name only, Devanagari)?</question>
+    <answer>पूर्णिमा</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which tithi was it at Chittorgarh sunrise on Raksha Bandhan, 9 August 2025, and in which Purnimanta month? Answer as "Month Tithi", e.g. "Magha Dashami".</question>
+    <answer>Shravana Purnima</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>A person died on 3 March 2026. On which date (YYYY-MM-DD) is the terahvi, the 13th-day ceremony counting the day of death as day 1?</question>
+    <answer>2026-03-15</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Was 25 July 2023 in an Adhik (extra) month according to the Hindu calendar at Chittorgarh? If yes, which month? Answer as "Adhik Month" or "No".</question>
+    <answer>Adhik Shravana</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Two families lost relatives: one on 15 June 2025 and one on 30 January 2025. Whose first Pitru Paksha shraddh comes first, and on what date? Answer with the death date and the shraddh date, as "death YYYY-MM-DD, shraddh YYYY-MM-DD".</question>
+    <answer>death 2025-01-30, shraddh 2026-09-27</answer>
+  </qa_pair>
+</evaluation>

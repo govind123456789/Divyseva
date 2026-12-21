@@ -18,6 +18,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      "mcp/**",
+      "print/out/**",
+      "docs/art/mandana-viewer.html",
     ],
   },
 ];

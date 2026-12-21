@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Divya Seva (दिव्य सेवा)
 
-## Getting Started
+Bilingual (Hindi/English) website and admin panel for Antim Yatra bookings, memorial pages and Shraddh/tithi reminders.
 
-First, run the development server:
+## Stack
+Next.js 15 + Tailwind, Supabase (Postgres, Auth, Storage), next-intl, astronomy-engine (tithi).
 
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx supabase start            # needs Docker; applies migrations + seed
+cp .env.example .env.local    # fill NEXT_PUBLIC_SUPABASE_ANON_KEY from `npx supabase status`
+SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_SERVICE_ROLE_KEY=<service key> node scripts/create-admin.mjs you@example.com 'password'
+npm run dev                   # site: /hi, /en   admin: /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tests
+```bash
+npx vitest run                # panchang (tithi, barsi, Pitru Paksha) against known festival dates
+BASE=http://localhost:3000 ADMIN_EMAIL=... ADMIN_PASSWORD=... node tests/e2e.mjs   # full browser flow
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
+- `src/lib/panchang.ts`: tithi at Chittorgarh sunrise, Purnimanta months, adhik maas, barsi and Pitru Paksha dates
+- `supabase/migrations/`: schema, row-level security, memorial consent trigger
+- `supabase/seed.sql`: package prices (**placeholders: set real prices before launch**)
+- `src/app/[locale]/`: public site and memorial pages; `src/app/admin/`: admin panel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Before going live
+1. Create a Supabase project, run `npx supabase link` and `npx supabase db push`
+2. Set real prices in `packages`, the business phone/WhatsApp in env vars
+3. Deploy to Vercel with the same env vars; create the admin with the script

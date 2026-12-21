@@ -1,0 +1,77 @@
+{
+  "nav": {
+    "packages": "Packages",
+    "rituals": "Rituals",
+    "about": "About",
+    "call": "Call 24×7",
+    "switch": "हिंदी"
+  },
+  "home": {
+    "tagline": "Every ritual, from Antim Yatra to Shraddh, handled with dignity.",
+    "sub": "Serving families in Chittorgarh for over 10 years. One call and we arrange everything: pandit, samagri, transport and cremation.",
+    "ctaCall": "Call now",
+    "ctaWhatsapp": "WhatsApp us",
+    "available": "Available 24 hours, every day",
+    "packagesTitle": "Antim Yatra packages",
+    "packagesSub": "Fixed prices. No hidden charges.",
+    "choose": "Request this package",
+    "ritualsTitle": "We stay with your family after the funeral too",
+    "rituals": {
+      "terahvi": {
+        "t": "Terahvi (13th day)",
+        "d": "Pandit, samagri and arrangements for the 13th-day ceremony."
+      },
+      "barsi": {
+        "t": "Barsi and Shraddh",
+        "d": "We calculate the tithi from the Hindu calendar and remind you every year."
+      },
+      "memorial": {
+        "t": "Digital memorial page",
+        "d": "A page with photo, life story and condolence messages, to share with relatives."
+      }
+    },
+    "trustTitle": "Why families trust us",
+    "trust": [
+      "10+ years of service in Chittorgarh",
+      "Trusted pandits, with a backup for every booking",
+      "Fixed, published prices",
+      "We respond within 5 minutes"
+    ]
+  },
+  "enquiry": {
+    "title": "Tell us how we can help",
+    "name": "Your name",
+    "phone": "Mobile number",
+    "city": "City / area",
+    "service": "Service needed",
+    "package": "Package",
+    "noPackage": "Not sure yet",
+    "message": "Anything else we should know (optional)",
+    "submit": "Send request",
+    "thanks": "Thank you. We will call you within 5 minutes.",
+    "thanksWa": "For faster help, message us on WhatsApp",
+    "error": "Please check your name and a 10-digit mobile number.",
+    "services": {
+      "antim_yatra": "Antim Yatra",
+      "terahvi": "Terahvi (13th day)",
+      "shraddh": "Shraddh / Barsi",
+      "puja": "Other puja",
+      "other": "Other"
+    }
+  },
+  "memorial": {
+    "inLovingMemory": "In loving memory",
+    "condolences": "Condolence messages",
+    "noCondolences": "Be the first to share a memory.",
+    "write": "Write a condolence message",
+    "yourName": "Your name",
+    "yourMessage": "Your message",
+    "send": "Send",
+    "sent": "Thank you. Your message will appear after the family approves it.",
+    "share": "Share on WhatsApp",
+    "error": "Please write your name and a message."
+  },
+  "footer": {
+    "rights": "Divya Seva, Chittorgarh, Rajasthan"
+  }
+}
