@@ -36,7 +36,8 @@
       "Trusted pandits, with a backup for every booking",
       "Fixed, published prices",
       "We respond within 5 minutes"
-    ]
+    ],
+    "pricesOnCall": "For package prices, please call us:"
   },
   "enquiry": {
     "title": "Tell us how we can help",

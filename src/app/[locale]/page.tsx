@@ -16,9 +16,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const e = await getTranslations("enquiry");
   const hi = locale === "hi";
 
+  // Without a database (e.g. a build with no Supabase settings) the page still renders,
+  // and asks visitors to call for prices instead of showing an empty grid.
   const supabase = publicClient();
-  const { data } = await supabase.from("packages").select("*").eq("active", true).order("sort");
-  const packages = (data ?? []) as Package[];
+  const res = supabase ? await supabase.from("packages").select("*").eq("active", true).order("sort") : null;
+  if (res?.error) console.warn("[divya-seva] Could not load packages:", res.error.message);
+  const packages = (res?.data ?? []) as Package[];
   const trust = t.raw("trust") as string[];
 
   return (
@@ -36,6 +39,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="packages" className="mx-auto max-w-5xl px-4 py-10">
         <h2 className="font-serif text-2xl font-bold">{t("packagesTitle")}</h2>
         <p className="mt-1 text-muted">{t("packagesSub")}</p>
+        {!packages.length && <p className="card mt-6 p-5">{t("pricesOnCall")} <a className="text-accent underline" href={`tel:${SITE.phone}`}>{SITE.phone}</a></p>}
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {packages.map((p) => (
             <div key={p.id} className={`card flex flex-col p-5 ${p.tier === "standard" ? "border-accent" : ""}`}>

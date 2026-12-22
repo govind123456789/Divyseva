@@ -30,3 +30,10 @@ BASE=http://localhost:3000 ADMIN_EMAIL=... ADMIN_PASSWORD=... node tests/e2e.mjs
 1. Create a Supabase project, run `npx supabase link` and `npx supabase db push`
 2. Set real prices in `packages`, the business phone/WhatsApp in env vars
 3. Deploy to Vercel with the same env vars; create the admin with the script
+
+## Hosting (Vercel or any host)
+- Set these in the host's environment variables (Vercel: Settings → Environment Variables), then redeploy:
+  - `NEXT_PUBLIC_SUPABASE_URL`: your hosted Supabase project URL
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: that project's anon (publishable) key
+- The local URL `http://127.0.0.1:54321` only works on your own computer, not on a host
+- Without them the build still passes, but the home page shows "call for prices" and enquiries, memorials and admin show a "missing env" error

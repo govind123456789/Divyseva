@@ -6,6 +6,15 @@ export type FormState = { ok: boolean; error?: boolean; values?: Record<string, 
 
 const valuesOf = (f: FormData) => Object.fromEntries([...f.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
 
+async function tryClient() {
+  try {
+    return await createClient();
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 const SERVICES = ["antim_yatra", "terahvi", "shraddh", "puja", "other"];
 
 function normalisePhone(raw: string) {
@@ -20,7 +29,8 @@ export async function submitEnquiry(_: FormState, form: FormData): Promise<FormS
   const packageId = String(form.get("package_id") ?? "") || null;
   if (!name || !phone || !SERVICES.includes(service)) return { ok: false, error: true, values: valuesOf(form) };
 
-  const supabase = await createClient();
+  const supabase = await tryClient();
+  if (!supabase) return { ok: false, error: true, values: valuesOf(form) };
   const { error } = await supabase.from("leads").insert({
     name,
     phone,
@@ -42,7 +52,8 @@ export async function submitCondolence(_: FormState, form: FormData): Promise<Fo
   const message = String(form.get("message") ?? "").trim().slice(0, 1000);
   if (!memorialId || !name || !message) return { ok: false, error: true, values: valuesOf(form) };
 
-  const supabase = await createClient();
+  const supabase = await tryClient();
+  if (!supabase) return { ok: false, error: true, values: valuesOf(form) };
   const { error } = await supabase.from("condolences").insert({ memorial_id: memorialId, name, message });
   if (error) {
     console.error("condolence insert failed", error);
